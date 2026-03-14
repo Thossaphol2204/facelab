@@ -16,7 +16,7 @@ function ResearchPage() {
             tags: ["Deep Learning", "Face Recognition"],
             arxiv: "https://drive.google.com/file/d/1bpKbAbeZe8VfJ0liA-jL__nyQWZ3gSvk/view?usp=sharing",
             pdf: null,
-            github: "https://github.com/your-repo",
+            github: "https://github.com/Thossaphol2204/facelab",
             demo: null,
             image: null
         },
