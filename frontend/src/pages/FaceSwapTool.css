@@ -1,0 +1,340 @@
+.tool-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+}
+
+/* Background Decoration */
+.background-decor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.03) 0%, transparent 40%);
+    z-index: 0;
+}
+
+/* Main Layout with Sidebar */
+.main-layout {
+    display: flex;
+    flex: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.sidebar {
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid var(--border-primary);
+    width: 260px;
+    min-height: calc(100vh - 73px);
+    padding: 2rem 1rem;
+    position: sticky;
+    top: 73px;
+    height: calc(100vh - 73px);
+    overflow-y: auto;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0;
+    background: var(--bg-primary);
+    position: relative;
+    z-index: 1;
+}
+
+.main-content .headnerf-header {
+    margin: 0;
+}
+
+.main-content>*:not(.headnerf-header) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Simple Header - Inline like Background Removal */
+.swap-header {
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.swap-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline;
+}
+
+.swap-header p {
+    margin: 4px 0 0 0;
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 12px;
+}
+
+/* Progress Steps - Pill Style */
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+    position: relative;
+    z-index: 10;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--transition-normal);
+}
+
+.step.active .step-number {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.step.completed .step-number {
+    background: var(--success);
+    color: white;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+}
+
+.step.active .step-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.step-line {
+    width: 40px;
+    height: 2px;
+    background: var(--border-primary);
+    border-radius: 2px;
+}
+
+/* Content Section */
+.content-section {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.section-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.25);
+}
+
+/* Error Banner */
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: var(--radius-md);
+    color: #ef4444;
+    margin-bottom: 2rem;
+    animation: slideUp 0.3s ease-out;
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.1);
+}
+
+.error-icon {
+    font-size: 1.25rem;
+}
+
+.close-btn {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #ef4444;
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-primary);
+        padding: 1rem;
+    }
+
+    .main-content {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-tagline {
+        display: none;
+    }
+
+    .steps {
+        padding: 0.5rem 1rem;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .step-line {
+        width: 15px;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* Source Queue */
+.source-queue {
+    margin-top: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.3s ease;
+}
+
+.source-queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.source-queue-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.source-queue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.75rem;
+}
+
+.source-queue-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-primary);
+}
+
+.source-queue-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.source-queue-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+
+.source-queue-item:hover .source-queue-remove {
+    opacity: 1;
+}
+
+.source-queue-remove:hover {
+    background: #ef4444;
+}
+
+.source-queue-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    text-align: center;
+}

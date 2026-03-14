@@ -1,0 +1,342 @@
+.image-uploader {
+    animation: slideUp 0.4s ease-out;
+    width: 100%;
+}
+
+.upload-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .upload-grid {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .arrow-connector {
+        transform: rotate(90deg);
+    }
+}
+
+/* Upload Zone - Clean Modern Cards */
+.upload-zone {
+    position: relative;
+    width: 240px;
+    height: 320px;
+    border: 2px dashed transparent;
+    border-radius: 16px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Source Zone - Purple/Pink Theme */
+.upload-grid>.upload-zone:first-child {
+    border-color: rgba(168, 85, 247, 0.25);
+    background: linear-gradient(145deg, #ffffff 0%, #faf5ff 50%, #f3e8ff 100%);
+}
+
+.upload-grid>.upload-zone:first-child:hover {
+    border-color: rgba(168, 85, 247, 0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.15);
+}
+
+.upload-grid>.upload-zone:first-child .upload-icon {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(139, 92, 246, 0.1));
+    color: #8b5cf6;
+}
+
+/* Target Zone - Teal/Cyan Theme */
+.upload-grid>.upload-zone:last-child {
+    border-color: rgba(6, 182, 212, 0.25);
+    background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 50%, #e0f7fa 100%);
+}
+
+.upload-grid>.upload-zone:last-child:hover {
+    border-color: rgba(6, 182, 212, 0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15);
+}
+
+.upload-grid>.upload-zone:last-child .upload-icon {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(20, 184, 166, 0.1));
+    color: #14b8a6;
+}
+
+.upload-zone.drag-over {
+    border-style: solid;
+    transform: scale(1.03) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Upload Placeholder Content */
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    height: 100%;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.upload-zone:hover .upload-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.upload-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.upload-description {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+    max-width: 160px;
+}
+
+.upload-hint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(4px);
+}
+
+/* Preview */
+.preview-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    /* Dark background for photos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Show full image without cropping/squeezing */
+    display: block;
+}
+
+.preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(2px);
+}
+
+.preview-container:hover .preview-overlay {
+    opacity: 1;
+}
+
+.preview-filename {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    max-width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.upload-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0 1.2rem;
+}
+
+.btn-upload-trigger,
+.btn-camera-trigger {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    letter-spacing: 0.3px;
+}
+
+/* Upload Button - Primary Style */
+.btn-upload-trigger {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+}
+
+.btn-upload-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+}
+
+.btn-upload-trigger:active {
+    transform: translateY(0);
+}
+
+/* Camera Button - Secondary Style */
+.btn-camera-trigger {
+    background: #ffffff;
+    border: 2px solid #f3f4f6;
+    color: #4b5563;
+}
+
+.btn-camera-trigger:hover {
+    border-color: #d1d5db;
+    background: #f9fafb;
+    color: #111827;
+    transform: translateY(-2px);
+}
+
+.or-divider {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+}
+
+.preview-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-camera-small {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn-camera-small:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Arrow Connector - Clean Minimal */
+.arrow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.arrow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    color: var(--text-secondary);
+    font-size: 1.3rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.3s;
+}
+
+.arrow-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Preview */
+/* Old preview styles removed/superseded by above block */
+
+.preview-filename {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 100px;
+    backdrop-filter: blur(4px);
+}
+
+.btn-change {
+    padding: 0.6rem 1.4rem;
+    background: white;
+    color: var(--text-primary);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s;
+}
+
+.btn-change:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Multi-preview Grid */
+.multi-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.preview-image-small {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.more-files {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(168, 85, 247, 0.9));
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,129 @@
+.tools-panel {
+    background: transparent;
+    padding: 1rem 0;
+    width: 100%;
+    min-width: 240px;
+}
+
+.tools-title {
+    color: #8b5cf6;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+}
+
+.tools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tool-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem;
+    background: transparent;
+    border: none;
+    border-radius: 0 2rem 2rem 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    width: 92%;
+    color: #64748b;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+
+.tool-icon {
+    font-size: 1.125rem;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-item:hover:not(.disabled) {
+    background: rgba(139, 92, 246, 0.08);
+    color: #1e293b;
+    transform: translateX(4px);
+}
+
+.tool-item.selected {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+    font-weight: 500;
+}
+
+.tool-item.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tool-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.tool-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.tool-status {
+    opacity: 0.7;
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Shine effect on selected */
+.tool-item.selected::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+.tools-notes {
+    margin: 1.5rem 1rem 0;
+    padding: 0.875rem 1rem;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(167, 139, 250, 0.06) 100%);
+    border-radius: 12px;
+    border-left: 3px solid #8b5cf6;
+}
+
+.tools-notes p {
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.tools-notes p+p {
+    margin-top: 0.25rem;
+}

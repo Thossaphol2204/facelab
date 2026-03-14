@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large model/checkpoint artifacts
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.pkl
+*.tar
+*.tar.gz
+*.zip
+
+# Service outputs and uploads
+shared_storage/outputs/
+shared_storage/uploads/
+services/simswap_service/SimSwap/output/
+services/simswap_service/SimSwap/web_uploads/
+services/simswap_service/SimSwap/web_results/
+
+# IDE and package artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+*.egg-info/
+.idea/
+
+# Node & Frontend
+node_modules/
+dist/
+build/
+.env
+.env.local
+
+# Python Environments
+venv/
+env/
+.venv/
+.env/

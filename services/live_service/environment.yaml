@@ -1,0 +1,21 @@
+name: live_service
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - cudatoolkit=11.8
+  - pytorch
+  - torchvision
+  - pip:
+    - fastapi
+    - uvicorn[standard]
+    - websockets
+    - python-multipart
+    - opencv-python
+    - numpy
+    - insightface
+    - onnxruntime-gpu
+    - pillow
+    - requests

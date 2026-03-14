@@ -1,0 +1,36 @@
+web
+conda activate web
+cd gateway
+python -m uvicorn app:app --host 0.0.0.0 --port 8000
+
+simswap
+conda activate simswap
+cd D:\Facelab\services\simswap_service
+python -m uvicorn app:app --host 0.0.0.0 --port 8001
+
+background_removal_service
+conda activate background_removal
+cd D:\Facelab\services\background_removal_service
+python -m uvicorn app:app --host 0.0.0.0 --port 8002
+
+headnerf(wsl)
+conda activate pyt3d
+cd /mnt/d/facelab/services/headnerf_service/
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+python -m uvicorn app:app --host 0.0.0.0 --port 8003
+
+headnerf(wsl)
+conda activate headnerf
+cd D:\Facelab\services\headnerf_service
+setx PYTORCH_CUDA_ALLOC_CONF "max_split_size_mb:128"
+
+python -m uvicorn app:app --host 0.0.0.0 --port 8003
+
+live_service
+conda activate simswap
+cd D:\Facelab\services\live_service
+python app.py
+# Running on port 8004
+
+cd frontend
+npm run dev
